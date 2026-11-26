@@ -1,0 +1,8 @@
+{
+  "initialized": false,
+  "rpcUrl": "https://api.devnet.solana.com",
+  "programId": "9qnd9EnwZHzc3qdkLKip5eQbSCjRpvgb4grgBR8AWo2o",
+  "tokenMint": "11111111111111111111111111111111",
+  "tokenSymbol": "EVT",
+  "admin": "11111111111111111111111111111111"
+}

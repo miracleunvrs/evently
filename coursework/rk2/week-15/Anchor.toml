@@ -1,0 +1,22 @@
+[toolchain]
+anchor_version = "0.31.1"
+
+[features]
+seeds = false
+skip-lint = false
+
+[programs.localnet]
+evently_treasury = "9qnd9EnwZHzc3qdkLKip5eQbSCjRpvgb4grgBR8AWo2o"
+
+[programs.devnet]
+evently_treasury = "9qnd9EnwZHzc3qdkLKip5eQbSCjRpvgb4grgBR8AWo2o"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "devnet"
+wallet = "../../../work/evently-devnet/payer.json"
+
+[scripts]
+test = "npx ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
