@@ -1,0 +1,13 @@
+
+running 7 tests
+test tests::deadline_boundary ... ok
+test tests::evently_event_is_valid ... ok
+test tests::exact_byte_limit ... ok
+test tests::unicode_exceeds_byte_limit ... ok
+test tests::whitespace_is_invalid ... ok
+test tests::title_is_required ... ok
+test tests::identifier_limit ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Offline checks passed. This does not confirm a Solana build or deployment.
