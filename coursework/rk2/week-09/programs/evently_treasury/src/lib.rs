@@ -1,0 +1,374 @@
+// Adapted for Evently from 0xnurda/vault-dev; see SOURCES.md.
+use anchor_lang::prelude::*;
+use anchor_spl::token::{self, Burn, Mint, MintTo, Token, TokenAccount, Transfer};
+
+pub mod event;
+pub mod math;
+
+declare_id!("9qnd9EnwZHzc3qdkLKip5eQbSCjRpvgb4grgBR8AWo2o");
+
+#[program]
+pub mod evently_treasury {
+    use super::*;
+
+    /// Создать vault для конкретного SPL-токена.
+    /// Создаёт: VaultState PDA, vault_token_account PDA, share_mint PDA.
+    pub fn initialize_vault(
+        ctx: Context<InitializeVault>,
+        event_id: String,
+        title: String,
+        funding_deadline: i64,
+    ) -> Result<()> {
+        event::validate_event(
+            &event_id,
+            &title,
+            funding_deadline,
+            Clock::get()?.unix_timestamp,
+        )
+        .map_err(|e| match e {
+            event::EventError::InvalidMetadata => error!(VaultError::InvalidEvent),
+            event::EventError::FundingClosed => error!(VaultError::FundingClosed),
+        })?;
+        let vault = &mut ctx.accounts.vault_state;
+        vault.admin = ctx.accounts.admin.key();
+        vault.token_mint = ctx.accounts.token_mint.key();
+        vault.vault_token_account = ctx.accounts.vault_token_account.key();
+        vault.share_mint = ctx.accounts.share_mint.key();
+        vault.total_tokens = 0;
+        vault.total_shares = 0;
+        vault.bump = ctx.bumps.vault_state;
+        vault.event_id = event_id;
+        vault.title = title;
+        vault.funding_deadline = funding_deadline;
+
+        msg!("Vault initialized for mint: {}", vault.token_mint);
+        Ok(())
+    }
+
+    /// Создать личную «карточку» пользователя в vault.
+    /// У каждого пользователя ровно одна карточка (PDA от vault + user).
+    pub fn create_user_card(ctx: Context<CreateUserCard>) -> Result<()> {
+        let card = &mut ctx.accounts.user_card;
+        card.vault = ctx.accounts.vault_state.key();
+        card.owner = ctx.accounts.user.key();
+        card.bump = ctx.bumps.user_card;
+
+        msg!("User card created for: {}", card.owner);
+        Ok(())
+    }
+
+    /// Пользователь вносит `amount` токенов → получает share-токены.
+    ///
+    /// Формула:
+    ///   Первый депозит:       shares = amount  (1:1)
+    ///   Последующие депозиты: shares = amount * total_shares / total_tokens
+    pub fn deposit(ctx: Context<Deposit>, amount: u64) -> Result<()> {
+        require!(amount > 0, VaultError::ZeroAmount);
+        require!(!ctx.accounts.vault_state.in_market, VaultError::InMarket);
+
+        let vault = &ctx.accounts.vault_state;
+
+        event::funding_open(
+            ctx.accounts.vault_state.funding_deadline,
+            Clock::get()?.unix_timestamp,
+        )
+        .map_err(|_| error!(VaultError::FundingClosed))?;
+
+        // Сколько shares получит пользователь
+        let shares =
+            math::deposit_shares(amount, vault.total_tokens, vault.total_shares).map_err(|e| {
+                match e {
+                    math::QuoteError::Insolvent => error!(VaultError::Insolvent),
+                    math::QuoteError::TooSmall => error!(VaultError::SharesTooSmall),
+                    _ => error!(VaultError::MathOverflow),
+                }
+            })?;
+
+        // 1. Переводим токены: пользователь → vault
+        token::transfer(
+            CpiContext::new(
+                ctx.accounts.token_program.to_account_info(),
+                Transfer {
+                    from: ctx.accounts.user_token_account.to_account_info(),
+                    to: ctx.accounts.vault_token_account.to_account_info(),
+                    authority: ctx.accounts.user.to_account_info(),
+                },
+            ),
+            amount,
+        )?;
+
+        // 2. Печатаем shares пользователю (подписывает vault PDA)
+        let token_mint_key = ctx.accounts.vault_state.token_mint;
+        let seeds = &[
+            b"vault".as_ref(),
+            token_mint_key.as_ref(),
+            &[ctx.accounts.vault_state.bump],
+        ];
+        let signer = &[&seeds[..]];
+
+        token::mint_to(
+            CpiContext::new_with_signer(
+                ctx.accounts.token_program.to_account_info(),
+                MintTo {
+                    mint: ctx.accounts.share_mint.to_account_info(),
+                    to: ctx.accounts.user_share_account.to_account_info(),
+                    authority: ctx.accounts.vault_state.to_account_info(),
+                },
+                signer,
+            ),
+            shares,
+        )?;
+
+        // 3. Обновляем vault и карточку пользователя
+        let vault = &mut ctx.accounts.vault_state;
+        vault.total_tokens = vault
+            .total_tokens
+            .checked_add(amount)
+            .ok_or(VaultError::MathOverflow)?;
+        vault.total_shares = vault
+            .total_shares
+            .checked_add(shares)
+            .ok_or(VaultError::MathOverflow)?;
+
+        let card = &mut ctx.accounts.user_card;
+        card.deposited = card
+            .deposited
+            .checked_add(amount)
+            .ok_or(VaultError::MathOverflow)?;
+        card.shares = card
+            .shares
+            .checked_add(shares)
+            .ok_or(VaultError::MathOverflow)?;
+
+        msg!(
+            "Deposit: {} tokens -> {} shares (total_tokens={}, total_shares={})",
+            amount,
+            shares,
+            vault.total_tokens,
+            vault.total_shares
+        );
+        Ok(())
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Accounts
+// ─────────────────────────────────────────────────────────────────────────────
+
+#[derive(Accounts)]
+pub struct InitializeVault<'info> {
+    /// VaultState PDA — seeds: ["vault", token_mint]
+    #[account(
+        init,
+        payer = admin,
+        space = VaultState::LEN,
+        seeds = [b"vault", token_mint.key().as_ref()],
+        bump,
+    )]
+    pub vault_state: Account<'info, VaultState>,
+
+    /// Token account, принадлежащий vault PDA
+    #[account(
+        init,
+        payer = admin,
+        token::mint = token_mint,
+        token::authority = vault_state,
+        seeds = [b"vault_tokens", token_mint.key().as_ref()],
+        bump,
+    )]
+    pub vault_token_account: Account<'info, TokenAccount>,
+
+    /// Mint для shares — выпускается vault PDA
+    #[account(
+        init,
+        payer = admin,
+        mint::decimals = 6,
+        mint::authority = vault_state,
+        seeds = [b"share_mint", token_mint.key().as_ref()],
+        bump,
+    )]
+    pub share_mint: Account<'info, Mint>,
+
+    /// SPL-токен, который принимает vault
+    pub token_mint: Account<'info, Mint>,
+
+    #[account(mut)]
+    pub admin: Signer<'info>,
+
+    pub token_program: Program<'info, Token>,
+    pub system_program: Program<'info, System>,
+    pub rent: Sysvar<'info, Rent>,
+}
+
+#[derive(Accounts)]
+pub struct CreateUserCard<'info> {
+    #[account(
+        seeds = [b"vault", vault_state.token_mint.as_ref()],
+        bump = vault_state.bump,
+    )]
+    pub vault_state: Account<'info, VaultState>,
+
+    /// UserCard PDA — seeds: ["user_card", vault_state, user]
+    #[account(
+        init,
+        payer = user,
+        space = UserCard::LEN,
+        seeds = [b"user_card", vault_state.key().as_ref(), user.key().as_ref()],
+        bump,
+    )]
+    pub user_card: Account<'info, UserCard>,
+
+    #[account(mut)]
+    pub user: Signer<'info>,
+
+    pub system_program: Program<'info, System>,
+}
+
+#[derive(Accounts)]
+pub struct Deposit<'info> {
+    #[account(
+        mut,
+        seeds = [b"vault", vault_state.token_mint.as_ref()],
+        bump = vault_state.bump,
+    )]
+    pub vault_state: Account<'info, VaultState>,
+
+    /// Карточка пользователя — депозит возможен только после create_user_card
+    #[account(
+        mut,
+        seeds = [b"user_card", vault_state.key().as_ref(), user.key().as_ref()],
+        bump = user_card.bump,
+    )]
+    pub user_card: Account<'info, UserCard>,
+
+    /// Токен-аккаунт vault — принимает токены
+    #[account(
+        mut,
+        seeds = [b"vault_tokens", vault_state.token_mint.as_ref()],
+        bump,
+        token::mint = vault_state.token_mint,
+        token::authority = vault_state,
+    )]
+    pub vault_token_account: Account<'info, TokenAccount>,
+
+    /// Share mint — vault печатает shares
+    #[account(
+        mut,
+        seeds = [b"share_mint", vault_state.token_mint.as_ref()],
+        bump,
+        mint::authority = vault_state,
+    )]
+    pub share_mint: Account<'info, Mint>,
+
+    /// Токен-аккаунт пользователя (откуда списываем токены)
+    #[account(
+        mut,
+        token::mint = vault_state.token_mint,
+        token::authority = user,
+    )]
+    pub user_token_account: Account<'info, TokenAccount>,
+
+    /// Share-аккаунт пользователя (куда придут shares)
+    #[account(
+        mut,
+        token::mint = share_mint,
+        token::authority = user,
+    )]
+    pub user_share_account: Account<'info, TokenAccount>,
+
+    #[account(mut)]
+    pub user: Signer<'info>,
+
+    pub token_program: Program<'info, Token>,
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// State
+// ─────────────────────────────────────────────────────────────────────────────
+
+#[account]
+#[derive(Default)]
+pub struct VaultState {
+    pub event_id: String,      // Evently public event identifier (max 64 bytes)
+    pub title: String,         // max 80 UTF-8 bytes
+    pub funding_deadline: i64, // contributions close at this Unix timestamp
+    pub admin: Pubkey,         // 32
+    pub token_mint: Pubkey,    // 32 — SPL-токен vault'а
+    pub vault_token_account: Pubkey, // 32 — PDA для токенов
+    pub share_mint: Pubkey,    // 32 — mint для shares
+    pub total_tokens: u64,     // 8  — всего токенов в vault
+    pub total_shares: u64,     // 8  — всего выпущено shares
+    pub bump: u8,              // 1
+    pub token_mint_b: Pubkey,  // 32 — второй токен пары (неделя 12), default = нет
+    pub vault_token_account_b: Pubkey, // 32 — PDA для TOKEN_B
+    pub position_nft_mint: Pubkey, // 32 — NFT открытой позиции (неделя 13), default = нет
+    pub in_market: bool,       // 1  — деньги в TOKEN_B/позиции: deposit и withdraw на паузе
+}
+
+impl VaultState {
+    pub const LEN: usize =
+        8 + 4 + 64 + 4 + 80 + 8 + 32 + 32 + 32 + 32 + 8 + 8 + 1 + 32 + 32 + 32 + 1;
+}
+
+/// Карточка пользователя в vault.
+#[account]
+#[derive(Default)]
+pub struct UserCard {
+    pub vault: Pubkey,  // 32 — к какому vault относится
+    pub owner: Pubkey,  // 32 — владелец карточки
+    pub deposited: u64, // 8 — сколько токенов внёс пользователь
+    pub shares: u64,    // 8 — сколько shares у пользователя
+    pub bump: u8,       // 1
+}
+
+impl UserCard {
+    pub const LEN: usize = 8 + 32 + 32 + 8 + 8 + 1;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Errors
+// ─────────────────────────────────────────────────────────────────────────────
+
+#[error_code]
+pub enum VaultError {
+    #[msg("Event ID or title is empty or exceeds its UTF-8 byte limit")]
+    InvalidEvent,
+    #[msg("Funding deadline has passed")]
+    FundingClosed,
+    #[msg("Treasury has outstanding shares but no assets; deposits are disabled")]
+    Insolvent,
+    #[msg("Requested shares exceed total supply")]
+    ExcessShares,
+    #[msg("A to B swap exceeds 50% of the available event reserve")]
+    SwapLimit,
+    #[msg("Amount must be greater than zero")]
+    ZeroAmount,
+    #[msg("Shares would be zero - deposit too small")]
+    SharesTooSmall,
+    #[msg("Vault is empty")]
+    VaultEmpty,
+    #[msg("Withdraw amount too small")]
+    WithdrawTooSmall,
+    #[msg("Math overflow")]
+    MathOverflow,
+    #[msg("Unauthorized: only admin can call this")]
+    Unauthorized,
+    #[msg("Vault funds are in the market: deposit/withdraw paused until sync_vault")]
+    InMarket,
+    #[msg("Pair token (TOKEN_B) is not set: call add_pair_token")]
+    PairNotSet,
+    #[msg("Pair token must differ from vault token")]
+    SameToken,
+    #[msg("Pool does not match vault token pair")]
+    WrongPool,
+    #[msg("tick_lower must be less than tick_upper")]
+    InvalidTickRange,
+    #[msg("Position is already open")]
+    PositionAlreadyOpen,
+    #[msg("No open position")]
+    NoOpenPosition,
+    #[msg("Cannot sync: position is still open, call close_position first")]
+    PositionOpen,
+    #[msg("Cannot sync: vault still holds TOKEN_B, swap it back to TOKEN_A first")]
+    TokenBNotZero,
+}
