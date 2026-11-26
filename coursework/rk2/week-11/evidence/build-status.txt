@@ -1,0 +1,6 @@
+Anchor/Cargo build: BLOCKED
+Offline cargo check: no matching package anchor-spl in local crates.io cache.
+Frontend dependency installation: BLOCKED
+npm install --offline: @coral-xyz/anchor is not cached (ENOTCACHED).
+External DNS is unavailable from the execution environment.
+No build, deployment or on-chain integration success is claimed.
