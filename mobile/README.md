@@ -73,7 +73,7 @@ flutter test --coverage
 dart run tool/check_coverage.dart
 ```
 
-Локально подтверждены analyze без ошибок, 41 unit/widget-тест, покрытие 71,44% (953/1334 строк), 18 domain smoke-проверок и 12 Python-тестов. Coverage gate требует строго больше 40%. Эти цифры не заменяют проверку Firebase delivery, нативных SDK или производительности.
+Локально подтверждены analyze без ошибок, 41 unit/widget-тест, покрытие 71,69% (952/1328 строк), 18 domain smoke-проверок и 14 Python-тестов. Coverage gate требует строго больше 40%. Эти цифры не заменяют проверку Firebase delivery, нативных SDK или производительности.
 
 Нативные integration-сценарии:
 

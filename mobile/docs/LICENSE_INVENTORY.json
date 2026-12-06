@@ -192,6 +192,16 @@
       ]
     },
     {
+      "component": "Dart: cupertino_icons",
+      "version": "1.0.9",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "310d6ab6483280280c9db122bded0a63c09558bc5743720f61dbcbb494db370a"
+        }
+      ]
+    },
+    {
       "component": "Dart: cupertino_ui",
       "version": "1.1.7",
       "notices": [

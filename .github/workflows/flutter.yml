@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: flutter-${{ github.ref }}
+  group: flutter-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
   verify:
@@ -25,7 +25,12 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            mobile/android/**/*.gradle*
+            mobile/android/gradle/wrapper/gradle-wrapper.properties
+            mobile/pubspec.lock
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.2'
@@ -38,7 +43,7 @@ jobs:
       - run: python3 -m unittest discover -s tool -p 'test_*.py'
       - run: flutter test --coverage
       - run: dart run tool/check_coverage.dart
-      - run: flutter build apk --debug --dart-define=DEMO_MODE=true
+      - run: bash tool/build_android_ci.sh build apk --debug --dart-define=DEMO_MODE=true
       - uses: actions/upload-artifact@v4
         with:
           name: evently-debug-apk
@@ -60,7 +65,12 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            mobile/android/**/*.gradle*
+            mobile/android/gradle/wrapper/gradle-wrapper.properties
+            mobile/pubspec.lock
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.2'
@@ -79,7 +89,7 @@ jobs:
           disable-linux-hw-accel: false
           emulator-boot-timeout: 300
           working-directory: mobile
-          script: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/evently_flow_test.dart --dart-define=DEMO_MODE=true --dart-define=CAPTURE_SCREENSHOTS=true
+          script: bash tool/build_android_ci.sh drive --driver=test_driver/integration_test.dart --target=integration_test/evently_flow_test.dart --dart-define=DEMO_MODE=true --dart-define=CAPTURE_SCREENSHOTS=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -99,7 +109,12 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            mobile/android/**/*.gradle*
+            mobile/android/gradle/wrapper/gradle-wrapper.properties
+            mobile/pubspec.lock
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.2'

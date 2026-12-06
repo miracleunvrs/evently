@@ -2,7 +2,7 @@
 
 ## Область проверки
 
-Проверены лицензионные файлы фактически разрешённых локальных зависимостей: 137 Dart/Flutter-пакетов (включая SDK и dev dependencies), 18 SwiftPM checkouts и текущие CocoaPods acknowledgements. Для этих 156 записей отсутствующих файлов не обнаружено. Полные тексты сохранены без пересказа в assets/licenses/third_party.txt; SHA-256 и версии Dart-пакетов — в [LICENSE_INVENTORY.json](LICENSE_INVENTORY.json). Нативные версии фиксируются Package.resolved/Podfile.lock; инвентаризация не является автоматической классификацией совместимости всех лицензий.
+Проверены лицензионные файлы фактически разрешённых локальных зависимостей: 138 Dart/Flutter-пакетов (включая SDK и dev dependencies), 18 SwiftPM checkouts и текущие CocoaPods acknowledgements. Для этих 157 записей отсутствующих файлов не обнаружено. Полные тексты сохранены без пересказа в assets/licenses/third_party.txt; SHA-256 и версии Dart-пакетов — в [LICENSE_INVENTORY.json](LICENSE_INVENTORY.json). Нативные версии фиксируются Package.resolved/Podfile.lock; инвентаризация не является автоматической классификацией совместимости всех лицензий.
 
 Повторить после изменения зависимостей:
 
