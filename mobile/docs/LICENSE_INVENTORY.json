@@ -1,0 +1,1565 @@
+{
+  "scope": "resolved Dart packages (including dev/SDK) and iOS source notices",
+  "components": [
+    {
+      "component": "Dart: _flutterfire_internals",
+      "version": "1.3.59",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "762fc7b205198bc1cfee88bbe618e2c485ec6aff335f56df3da109e422e39014"
+        }
+      ]
+    },
+    {
+      "component": "Dart: async",
+      "version": "2.11.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ]
+    },
+    {
+      "component": "Dart: boolean_selector",
+      "version": "2.1.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a"
+        }
+      ]
+    },
+    {
+      "component": "Dart: cached_network_image",
+      "version": "3.4.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        }
+      ]
+    },
+    {
+      "component": "Dart: cached_network_image_platform_interface",
+      "version": "4.1.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        }
+      ]
+    },
+    {
+      "component": "Dart: cached_network_image_web",
+      "version": "1.3.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        }
+      ]
+    },
+    {
+      "component": "Dart: camera",
+      "version": "0.11.0+1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: camera_android_camerax",
+      "version": "0.6.5+6",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: camera_avfoundation",
+      "version": "0.9.16",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: camera_platform_interface",
+      "version": "2.7.4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: camera_web",
+      "version": "0.3.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: characters",
+      "version": "1.4.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744"
+        }
+      ]
+    },
+    {
+      "component": "Dart: clock",
+      "version": "1.1.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        }
+      ]
+    },
+    {
+      "component": "Dart: cloud_firestore",
+      "version": "5.6.12",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "762fc7b205198bc1cfee88bbe618e2c485ec6aff335f56df3da109e422e39014"
+        }
+      ]
+    },
+    {
+      "component": "Dart: cloud_firestore_platform_interface",
+      "version": "6.6.12",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "762fc7b205198bc1cfee88bbe618e2c485ec6aff335f56df3da109e422e39014"
+        }
+      ]
+    },
+    {
+      "component": "Dart: cloud_firestore_web",
+      "version": "4.4.12",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9f23ad2aa0fe3e877397294b6846868c2a7458fe394fbcd5b90ca4505a6b6ab8"
+        }
+      ]
+    },
+    {
+      "component": "Dart: collection",
+      "version": "1.19.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ]
+    },
+    {
+      "component": "Dart: cross_file",
+      "version": "0.3.4+2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: crypto",
+      "version": "3.0.7",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888"
+        }
+      ]
+    },
+    {
+      "component": "Dart: cupertino_ui",
+      "version": "1.1.7",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ]
+    },
+    {
+      "component": "Dart: dart_earcut",
+      "version": "1.2.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d35e19b2acb17cf18613e0e2b7dbaf311ac2e22898d192996ff8be7114230864"
+        }
+      ]
+    },
+    {
+      "component": "Dart: fake_async",
+      "version": "1.3.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        }
+      ]
+    },
+    {
+      "component": "Dart: ffi",
+      "version": "2.1.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744"
+        }
+      ]
+    },
+    {
+      "component": "Dart: file",
+      "version": "7.0.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "f6df86b1412172537273e8e80ee2fb8a66aa7307ce0b39ea5ddab47ca41b8c49"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_auth",
+      "version": "5.7.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9f23ad2aa0fe3e877397294b6846868c2a7458fe394fbcd5b90ca4505a6b6ab8"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_auth_platform_interface",
+      "version": "7.7.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9f23ad2aa0fe3e877397294b6846868c2a7458fe394fbcd5b90ca4505a6b6ab8"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_auth_web",
+      "version": "5.15.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9f23ad2aa0fe3e877397294b6846868c2a7458fe394fbcd5b90ca4505a6b6ab8"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_core",
+      "version": "3.15.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9f23ad2aa0fe3e877397294b6846868c2a7458fe394fbcd5b90ca4505a6b6ab8"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_core_platform_interface",
+      "version": "6.0.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9f23ad2aa0fe3e877397294b6846868c2a7458fe394fbcd5b90ca4505a6b6ab8"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_core_web",
+      "version": "2.24.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "797f461f7003c078c12abf3ce054343820f16a2ac923bce0d613ab8bcebc16e0"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_crashlytics",
+      "version": "4.3.10",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1a263304fb6e2986308f3038fe6ce085d2cabb7b7848d2d6aecfbc7cacd76fb5"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_crashlytics_platform_interface",
+      "version": "3.8.10",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9c29a06d466904f29a570e43adf668af50f76cc0b9e3774472cdba9ea01bb730"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_messaging",
+      "version": "15.2.10",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9f23ad2aa0fe3e877397294b6846868c2a7458fe394fbcd5b90ca4505a6b6ab8"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_messaging_platform_interface",
+      "version": "4.6.10",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9c29a06d466904f29a570e43adf668af50f76cc0b9e3774472cdba9ea01bb730"
+        }
+      ]
+    },
+    {
+      "component": "Dart: firebase_messaging_web",
+      "version": "3.10.10",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cc4b1f6283542f52f31decf2c030862938d71f8a7b93b211a8c5bd97c5a93220"
+        }
+      ]
+    },
+    {
+      "component": "Dart: fixnum",
+      "version": "1.1.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390"
+        }
+      ]
+    },
+    {
+      "component": "Dart: flutter",
+      "version": "SDK",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ]
+    },
+    {
+      "component": "Dart: flutter_cache_manager",
+      "version": "3.4.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c18c2b23af83fdb3dc1c857b1df7561f7807fc3667a01d9475878733258d840e"
+        }
+      ]
+    },
+    {
+      "component": "Dart: flutter_driver",
+      "version": "SDK",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ]
+    },
+    {
+      "component": "Dart: flutter_lints",
+      "version": "4.0.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: flutter_localizations",
+      "version": "SDK",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ]
+    },
+    {
+      "component": "Dart: flutter_map",
+      "version": "7.0.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a317f7d6c21750859eb82b0f4aaafc773912ca76410ccf0c8fc9421d15a4a645"
+        }
+      ]
+    },
+    {
+      "component": "Dart: flutter_plugin_android_lifecycle",
+      "version": "2.0.26",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: flutter_riverpod",
+      "version": "2.6.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171"
+        }
+      ]
+    },
+    {
+      "component": "Dart: flutter_test",
+      "version": "SDK",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ]
+    },
+    {
+      "component": "Dart: flutter_web_plugins",
+      "version": "SDK",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ]
+    },
+    {
+      "component": "Dart: fuchsia_remote_debug_protocol",
+      "version": "SDK",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ]
+    },
+    {
+      "component": "Dart: geolocator",
+      "version": "13.0.4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9a4d631b14df96d4886d95164878aa3c3d06ea0843a5da771fe2536f8dc5c844"
+        }
+      ]
+    },
+    {
+      "component": "Dart: geolocator_android",
+      "version": "4.6.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9a4d631b14df96d4886d95164878aa3c3d06ea0843a5da771fe2536f8dc5c844"
+        }
+      ]
+    },
+    {
+      "component": "Dart: geolocator_apple",
+      "version": "2.3.14",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9a4d631b14df96d4886d95164878aa3c3d06ea0843a5da771fe2536f8dc5c844"
+        }
+      ]
+    },
+    {
+      "component": "Dart: geolocator_platform_interface",
+      "version": "4.4.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9a4d631b14df96d4886d95164878aa3c3d06ea0843a5da771fe2536f8dc5c844"
+        }
+      ]
+    },
+    {
+      "component": "Dart: geolocator_web",
+      "version": "4.1.4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9a4d631b14df96d4886d95164878aa3c3d06ea0843a5da771fe2536f8dc5c844"
+        }
+      ]
+    },
+    {
+      "component": "Dart: geolocator_windows",
+      "version": "0.2.5",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9a4d631b14df96d4886d95164878aa3c3d06ea0843a5da771fe2536f8dc5c844"
+        }
+      ]
+    },
+    {
+      "component": "Dart: go_router",
+      "version": "14.8.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: google_identity_services_web",
+      "version": "0.3.3+1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: google_sign_in",
+      "version": "6.2.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: google_sign_in_android",
+      "version": "6.1.35",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: google_sign_in_ios",
+      "version": "5.9.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: google_sign_in_platform_interface",
+      "version": "2.5.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: google_sign_in_web",
+      "version": "0.12.4+4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: http",
+      "version": "1.6.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ]
+    },
+    {
+      "component": "Dart: http_parser",
+      "version": "4.0.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ]
+    },
+    {
+      "component": "Dart: integration_test",
+      "version": "SDK",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+        }
+      ]
+    },
+    {
+      "component": "Dart: intl",
+      "version": "0.20.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "7e124af6a556f045cb3a20cafbdaa31602ac2c82cbcb3c3b15faaaf514b06028"
+        }
+      ]
+    },
+    {
+      "component": "Dart: latlong2",
+      "version": "0.9.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c2b50389479ffb8aa257d67f8bfcd2beb38097ac697a4241c040433bf86ea275"
+        }
+      ]
+    },
+    {
+      "component": "Dart: leak_tracker",
+      "version": "11.0.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+        }
+      ]
+    },
+    {
+      "component": "Dart: leak_tracker_flutter_testing",
+      "version": "3.0.10",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+        }
+      ]
+    },
+    {
+      "component": "Dart: leak_tracker_testing",
+      "version": "3.0.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+        }
+      ]
+    },
+    {
+      "component": "Dart: lints",
+      "version": "4.0.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "421fe78c3b5df297f8b4ab2c74f2450a274ee6d245a113091f6b9f90570af193"
+        }
+      ]
+    },
+    {
+      "component": "Dart: listen",
+      "version": "1.0.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ]
+    },
+    {
+      "component": "Dart: lists",
+      "version": "1.0.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d449f7017176ab183441747e1f72a5451580bc7a943cc9adfe4ffd8be7578dcf"
+        }
+      ]
+    },
+    {
+      "component": "Dart: logger",
+      "version": "2.8.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "bea3c025a4d1ec393c6b458d0118374d4faf9a2ebc9d48f642394a32c0b625a0"
+        }
+      ]
+    },
+    {
+      "component": "Dart: logging",
+      "version": "1.3.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "dfb09c74e29386cd3e2719f32d4995d59526179753931d31840757c77fbf2791"
+        }
+      ]
+    },
+    {
+      "component": "Dart: matcher",
+      "version": "0.12.20",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ]
+    },
+    {
+      "component": "Dart: material_color_utilities",
+      "version": "0.13.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d103f246ef4c18dab8af0c1dcf6a8af884e5cff554da7261a48ac43c17d98f2e"
+        }
+      ]
+    },
+    {
+      "component": "Dart: material_ui",
+      "version": "1.12.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ]
+    },
+    {
+      "component": "Dart: meta",
+      "version": "1.19.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a"
+        }
+      ]
+    },
+    {
+      "component": "Dart: mgrs_dart",
+      "version": "2.0.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9398bfd7c8d915bb66a3f04f0f2621fea1ed3c1c45728154001596854bd7dc84"
+        }
+      ]
+    },
+    {
+      "component": "Dart: nested",
+      "version": "1.0.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "fccaeae95a39c93176de9321c734c90d8e36f465c48fcf278840844d8eab1af4"
+        }
+      ]
+    },
+    {
+      "component": "Dart: octo_image",
+      "version": "2.1.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9a64f4b486cd12af348a9716640d121dfca9b5ac2d8c3a24a9444b65e8560f9b"
+        }
+      ]
+    },
+    {
+      "component": "Dart: path",
+      "version": "1.9.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ]
+    },
+    {
+      "component": "Dart: path_provider",
+      "version": "2.1.5",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: path_provider_android",
+      "version": "2.2.15",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: path_provider_foundation",
+      "version": "2.4.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: path_provider_linux",
+      "version": "2.2.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: path_provider_platform_interface",
+      "version": "2.1.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: path_provider_windows",
+      "version": "2.3.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: platform",
+      "version": "3.1.5",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "143839f62c9b7f88143ea9f688361c27050888acde7696b34e04414bd254fafc"
+        }
+      ]
+    },
+    {
+      "component": "Dart: plugin_platform_interface",
+      "version": "2.1.8",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: polylabel",
+      "version": "1.0.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "042c85c8eb7d1394d731ead78a329cb436850b8e442f754c894c5a39ff286f07"
+        }
+      ]
+    },
+    {
+      "component": "Dart: process",
+      "version": "5.0.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: proj4dart",
+      "version": "2.1.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "202d620b6a44e6a20a175636a081c6c4a453e54a916d856912a911940750ee7a"
+        }
+      ]
+    },
+    {
+      "component": "Dart: provider",
+      "version": "6.1.5+1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "fccaeae95a39c93176de9321c734c90d8e36f465c48fcf278840844d8eab1af4"
+        }
+      ]
+    },
+    {
+      "component": "Dart: riverpod",
+      "version": "2.6.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171"
+        }
+      ]
+    },
+    {
+      "component": "Dart: rxdart",
+      "version": "0.28.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    },
+    {
+      "component": "Dart: shared_preferences",
+      "version": "2.5.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: shared_preferences_android",
+      "version": "2.4.7",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: shared_preferences_foundation",
+      "version": "2.5.4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: shared_preferences_linux",
+      "version": "2.4.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: shared_preferences_platform_interface",
+      "version": "2.4.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: shared_preferences_web",
+      "version": "2.4.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: shared_preferences_windows",
+      "version": "2.4.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: sky_engine",
+      "version": "SDK",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0d5050142d6b4605704d8844fcd5656ac23e718cf8f7d1e41149950da5edb4ef"
+        }
+      ]
+    },
+    {
+      "component": "Dart: source_span",
+      "version": "1.10.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ]
+    },
+    {
+      "component": "Dart: sqflite",
+      "version": "2.4.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ]
+    },
+    {
+      "component": "Dart: sqflite_android",
+      "version": "2.4.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ]
+    },
+    {
+      "component": "Dart: sqflite_common",
+      "version": "2.5.4+6",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ]
+    },
+    {
+      "component": "Dart: sqflite_common_ffi",
+      "version": "2.3.4+4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ]
+    },
+    {
+      "component": "Dart: sqflite_darwin",
+      "version": "2.4.1+1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ]
+    },
+    {
+      "component": "Dart: sqflite_platform_interface",
+      "version": "2.4.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da"
+        }
+      ]
+    },
+    {
+      "component": "Dart: sqlite3",
+      "version": "2.9.4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "67e5d73a3a0c6e41f33d688a672b1161bf7f16e04da9ae48a7a14f1ba7436a4d"
+        }
+      ]
+    },
+    {
+      "component": "Dart: stack_trace",
+      "version": "1.12.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390"
+        }
+      ]
+    },
+    {
+      "component": "Dart: state_notifier",
+      "version": "1.0.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "757d9c09a9a2a701144328c0fd596234ea287ff62952b39cd22f9ad4caed1171"
+        }
+      ]
+    },
+    {
+      "component": "Dart: stream_channel",
+      "version": "2.1.4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ]
+    },
+    {
+      "component": "Dart: stream_transform",
+      "version": "2.1.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ea97a7558a7bd7cee4e2355f7529e3cbebb0dcbb546ddb9a90f10c9eb6b08da5"
+        }
+      ]
+    },
+    {
+      "component": "Dart: string_scanner",
+      "version": "1.2.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+        }
+      ]
+    },
+    {
+      "component": "Dart: sync_http",
+      "version": "0.3.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b9b748d4dd6f725387bf69e96df4e4ebff167ae83547954242a731504d037644"
+        }
+      ]
+    },
+    {
+      "component": "Dart: synchronized",
+      "version": "3.3.0+3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "6d07c6bb60afb906049d507e19fcc4c6b59e35c0dd0f8a7302e87b3fb0576900"
+        }
+      ]
+    },
+    {
+      "component": "Dart: term_glyph",
+      "version": "1.2.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ea97a7558a7bd7cee4e2355f7529e3cbebb0dcbb546ddb9a90f10c9eb6b08da5"
+        }
+      ]
+    },
+    {
+      "component": "Dart: test_api",
+      "version": "0.7.14",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff1b9f0df9036c04be424b1e3ce12789bea880ad5ffc3a48e069ae2d40a087a4"
+        }
+      ]
+    },
+    {
+      "component": "Dart: typed_data",
+      "version": "1.4.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+        }
+      ]
+    },
+    {
+      "component": "Dart: unicode",
+      "version": "0.3.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d449f7017176ab183441747e1f72a5451580bc7a943cc9adfe4ffd8be7578dcf"
+        }
+      ]
+    },
+    {
+      "component": "Dart: url_launcher",
+      "version": "6.3.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: url_launcher_android",
+      "version": "6.3.14",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: url_launcher_ios",
+      "version": "6.3.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: url_launcher_linux",
+      "version": "3.2.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: url_launcher_macos",
+      "version": "3.2.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: url_launcher_platform_interface",
+      "version": "2.3.2",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: url_launcher_web",
+      "version": "2.3.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "f9bd6d4f1da93f33d7d9aa44848bee6d1bacf1c5049d3ba2fd3f5d362a01ceab"
+        }
+      ]
+    },
+    {
+      "component": "Dart: url_launcher_windows",
+      "version": "3.1.4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "Dart: uuid",
+      "version": "4.6.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ad3e5523e51004e94ba9ce728805b1b4242dbccdb65e62b523800e35a8a7cfdc"
+        }
+      ]
+    },
+    {
+      "component": "Dart: vector_math",
+      "version": "2.4.4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+        }
+      ]
+    },
+    {
+      "component": "Dart: vm_service",
+      "version": "14.2.5",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888"
+        }
+      ]
+    },
+    {
+      "component": "Dart: web",
+      "version": "1.1.1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "aa913ff50d7542eb8cc35b9f48a80928ac6819ba9057f85d424655e3e8dc271c"
+        }
+      ]
+    },
+    {
+      "component": "Dart: webdriver",
+      "version": "3.0.3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "74cb46b123c9fa918ea8e0a0f5be736a1cd661edf145ccc723dc7ce30324ebab"
+        }
+      ]
+    },
+    {
+      "component": "Dart: wkt_parser",
+      "version": "2.0.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9398bfd7c8d915bb66a3f04f0f2621fea1ed3c1c45728154001596854bd7dc84"
+        }
+      ]
+    },
+    {
+      "component": "Dart: xdg_directories",
+      "version": "1.1.0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: AppAuth-iOS",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: GTMAppAuth",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: GoogleAppMeasurement",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: GoogleDataTransport",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: GoogleSignIn-iOS",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: GoogleUtilities",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ad6d036b9a78f0e1700d68039c06058033fea063172ce2dc68e382a24b4d1928"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: abseil-cpp-binary",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: app-check",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: firebase-ios-sdk",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: flutterfire",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: google-ads-on-device-conversion-ios-sdk",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: grpc-binary",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: gtm-session-fetcher",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: interop-ios-for-google-sdks",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: leveldb",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ccc19f1da0798ed666609b65a5b44dd8b3abe6fc08b9c0592eb76e82e174db19"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: nanopb",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE.txt",
+          "sha256": "e2f2fc8fe3faa7dcb09dbe995db48c6ec5c1f72705db915101e4a83fed44f66d"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: promises",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "component": "iOS SwiftPM: swift-protobuf",
+      "version": "resolved checkout",
+      "notices": [
+        {
+          "file": "LICENSE.txt",
+          "sha256": "186c5f0192a754714a7e542233ddaaad28745626e0ad32e358d3f5af00afb84a"
+        }
+      ]
+    },
+    {
+      "component": "iOS CocoaPods acknowledgements",
+      "version": "current install",
+      "notices": [
+        {
+          "file": "Pods-Runner-acknowledgements.markdown",
+          "sha256": "954d12d54fe1ba9984c264c4c24da12d2aeb26b871dd45f96fa87b422a4fd828"
+        }
+      ]
+    }
+  ]
+}

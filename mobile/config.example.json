@@ -1,0 +1,12 @@
+{
+  "DEMO_MODE": false,
+  "API_BASE_URL": "http://localhost:8000",
+  "FIREBASE_ENABLED": false,
+  "FIREBASE_API_KEY": "",
+  "FIREBASE_APP_ID": "",
+  "FIREBASE_PROJECT_ID": "",
+  "FIREBASE_SENDER_ID": "",
+  "FIREBASE_AUTH_DOMAIN": "",
+  "FCM_VAPID_KEY": "",
+  "ENABLE_CRASH_TEST": false
+}

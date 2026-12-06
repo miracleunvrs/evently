@@ -1,0 +1,7 @@
+{
+  "file_generated_by": "Evently console configuration",
+  "purpose": "Firebase app identifiers for Crashlytics symbol upload",
+  "GOOGLE_APP_ID": "1:943776170816:ios:e41617d427dbc96c3af0a5",
+  "FIREBASE_PROJECT_ID": "evently-87130",
+  "GCM_SENDER_ID": "943776170816"
+}
