@@ -106,3 +106,5 @@ flutter build appbundle --release --obfuscate --split-debug-info=build/symbols -
 ## Границы Evently
 
 В Flutter пока не перенесены Web3/QR-билеты, платежи и кабинеты организатора/администратора. Firebase UID не обменивается на Rails JWT и не даёт роль организатора. Существующие правила Phantom, Token-2022, capacity, уникальности и single-use билетов не обходятся. Исторические коммиты за 15 недель, цифры профилирования и публикация не имитируются.
+
+Подготовка demo release без передачи ключей в CI и локальная подпись APK/AAB описаны в [ANDROID_RELEASE.md](docs/ANDROID_RELEASE.md). Production release и demo release различаются явно.
