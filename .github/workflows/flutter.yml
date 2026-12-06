@@ -3,11 +3,20 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      release:
+        description: Build a signed release using mobile-release secrets
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: flutter-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: mobile
@@ -23,9 +32,10 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get --enforce-lockfile
-      - run: dart format --output=none --set-exit-if-changed lib test integration_test tool
+      - run: dart format --output=none --set-exit-if-changed lib test integration_test test_driver tool
       - run: flutter analyze --fatal-infos
       - run: dart run tool/domain_smoke.dart
+      - run: python3 -m unittest discover -s tool -p 'test_*.py'
       - run: flutter test --coverage
       - run: dart run tool/check_coverage.dart
       - run: flutter build apk --debug --dart-define=DEMO_MODE=true
@@ -41,6 +51,7 @@ jobs:
           if-no-files-found: ignore
   integration:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: mobile
@@ -60,9 +71,15 @@ jobs:
           api-level: 35
           arch: x86_64
           working-directory: mobile
-          script: flutter test integration_test/evently_flow_test.dart --dart-define=DEMO_MODE=true
+          script: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/evently_flow_test.dart --dart-define=DEMO_MODE=true --dart-define=CAPTURE_SCREENSHOTS=true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evently-native-integration
+          path: mobile/build/integration-results/
+          if-no-files-found: ignore
   release:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.release
     needs: [verify, integration]
     runs-on: ubuntu-latest
     environment: mobile-release

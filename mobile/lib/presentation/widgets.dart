@@ -104,16 +104,8 @@ class EventCover extends StatelessWidget {
         ],
       ),
     );
-    if (event.coverUrl.startsWith('/covers/') &&
-        !event.coverUrl.contains('..')) {
-      return Image.asset(
-        'assets${event.coverUrl}',
-        height: height,
-        width: double.infinity,
-        fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => cover,
-      );
-    }
+    // Local artwork has no recorded provenance. Use Evently's generated widget
+    // cover until licensed artwork is supplied; remote photos retain caching.
     if (!event.coverUrl.startsWith('https://') &&
         !event.coverUrl.startsWith('http://')) {
       return cover;
