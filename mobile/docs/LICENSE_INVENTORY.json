@@ -73,11 +73,11 @@
     },
     {
       "component": "Dart: camera_android_camerax",
-      "version": "0.6.5+6",
+      "version": "0.6.30",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
         }
       ]
     },
@@ -93,7 +93,7 @@
     },
     {
       "component": "Dart: camera_platform_interface",
-      "version": "2.7.4",
+      "version": "2.11.0",
       "notices": [
         {
           "file": "LICENSE",

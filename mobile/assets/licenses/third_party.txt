@@ -197,9 +197,9 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-Dart: camera_android_camerax 0.6.5+6 — LICENSE
+Dart: camera_android_camerax 0.6.30 — LICENSE
 ========================================================================
-Copyright 2013 The Flutter Authors. All rights reserved.
+Copyright 2013 The Flutter Authors
 
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
@@ -255,7 +255,7 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-Dart: camera_platform_interface 2.7.4 — LICENSE
+Dart: camera_platform_interface 2.11.0 — LICENSE
 ========================================================================
 Copyright 2013 The Flutter Authors. All rights reserved.
 

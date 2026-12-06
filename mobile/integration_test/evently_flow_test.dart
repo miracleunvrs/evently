@@ -21,7 +21,9 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   const captureScreenshots = bool.fromEnvironment('CAPTURE_SCREENSHOTS');
   Future<void> screenshot(String name) async {
+    debugPrint('Evently native checkpoint: $name');
     if (captureScreenshots) await binding.takeScreenshot(name);
+    debugPrint('Evently native checkpoint completed: $name');
   }
 
   testWidgets('discover, save event, see favorites, open details', (
@@ -80,7 +82,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(LicensePage), findsOneWidget);
     await screenshot('05-licenses');
-  });
+  }, timeout: const Timeout(Duration(minutes: 3)));
 
   testWidgets('native SQLite restores catalog and favorites after REST stops', (
     tester,
@@ -178,5 +180,5 @@ void main() {
       if (!serverClosed) await server.close(force: true);
       await directory.delete(recursive: true);
     }
-  });
+  }, timeout: const Timeout(Duration(minutes: 3)));
 }

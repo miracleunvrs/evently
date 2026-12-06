@@ -23,7 +23,7 @@ Launcher разделён на `flutter build ios --simulator --debug`, пров
 - `flutter analyze --no-pub`: No issues found.
 - `flutter test --no-pub --coverage`: 41 тест прошёл; покрытие 71,69% (952/1328 строк).
 - Native Swift `AppDelegate.swift`: typecheck успешно с SDK iPhoneSimulator 27.0 и Flutter 3.50.2.
-- Python helpers: 14 тестов прошли, включая проверку целостности SDK и защиту от старого нативного bundle.
+- Python helpers: 16 тестов прошли, включая проверку целостности SDK и защиту от старого нативного bundle.
 - Оба plist, pbxproj, Podfile и синтаксис launcher проверены.
 
 ## Ручная нативная проверка
