@@ -66,10 +66,18 @@ jobs:
           flutter-version: '3.50.2'
           cache: true
       - run: flutter pub get --enforce-lockfile
+      - name: Enable KVM for the ephemeral Android test runner
+        run: |
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          test -w /dev/kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
           arch: x86_64
+          target: google_apis
+          disable-linux-hw-accel: false
+          emulator-boot-timeout: 300
           working-directory: mobile
           script: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/evently_flow_test.dart --dart-define=DEMO_MODE=true --dart-define=CAPTURE_SCREENSHOTS=true
       - uses: actions/upload-artifact@v4

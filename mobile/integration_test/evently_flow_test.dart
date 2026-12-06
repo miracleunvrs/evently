@@ -9,6 +9,7 @@ import 'package:evently_mobile/presentation/app.dart';
 import 'package:evently_mobile/presentation/providers.dart';
 import 'package:evently_mobile/presentation/settings.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart' as p;
@@ -59,6 +60,16 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Настройки'));
     await tester.pumpAndSettle();
+    if (Platform.isAndroid) {
+      final level = await const MethodChannel('kz.evently/device')
+          .invokeMethod<int>('batteryLevel');
+      expect(level, inInclusiveRange(0, 100));
+      binding.reportData ??= {};
+      binding.reportData!['android_battery_level'] = level;
+      await tester.tap(find.text('Заряд устройства'));
+      await tester.pumpAndSettle();
+      expect(find.text('$level%'), findsOneWidget);
+    }
     await tester.tap(find.text('Тёмная'));
     await tester.pumpAndSettle();
     await screenshot('04-dark-theme-demo');
