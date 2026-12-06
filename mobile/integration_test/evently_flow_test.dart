@@ -75,6 +75,11 @@ void main() {
     await screenshot('04-dark-theme-demo');
     await tester.tap(find.text('Светлая'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Лицензии и авторские права'));
+    await tester.tap(find.text('Лицензии и авторские права'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LicensePage), findsOneWidget);
+    await screenshot('05-licenses');
   });
 
   testWidgets('native SQLite restores catalog and favorites after REST stops', (
@@ -158,7 +163,7 @@ void main() {
       }
       expect(find.text('Offline persistence check'), findsOneWidget);
       expect(find.text('Офлайн · сохранённые события'), findsOneWidget);
-      await screenshot('05-offline-fixture');
+      await screenshot('06-offline-fixture');
       await tester.tap(find.text('Избранное'));
       await tester.pumpAndSettle();
       expect(find.text('Offline persistence check'), findsOneWidget);
