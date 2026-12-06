@@ -93,7 +93,7 @@ flutter drive --driver=test_driver/integration_test.dart --target=integration_te
 
 ## CI и release
 
-GitHub Actions: `../.github/workflows/flutter.yml`. На push/PR запускаются format, analyze, unit/widget, coverage, Python/smoke, APK и Android-emulator integration. Артефакты: APK, coverage, native integration PNG/JSON. Актуальный статус и ссылки на прогоны фиксируются в `docs/CRITERIA_AUDIT.md`; наличие workflow само по себе не означает успешный прогон.
+GitHub Actions: `../.github/workflows/flutter.yml`. При каждом push запускаются format, analyze, unit/widget, coverage, Python/smoke, APK и Android-emulator integration. Артефакты: APK, coverage, native integration PNG/JSON. Актуальный статус и ссылки на прогоны фиксируются в `docs/CRITERIA_AUDIT.md`; наличие workflow само по себе не означает успешный прогон.
 
 Ручной release job запускается только с явно выбранным input `release=true`, после успешных verify/integration и настройки environment `mobile-release`. Нужны secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_PROPERTIES`, `GOOGLE_SERVICES_JSON`, `APP_CONFIG_JSON`. Release без собственного upload keystore намеренно завершается ошибкой; debug-подпись не выдаётся за release.
 
