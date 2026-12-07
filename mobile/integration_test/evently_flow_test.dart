@@ -6,8 +6,10 @@ import 'package:evently_mobile/data/firebase_services.dart';
 import 'package:evently_mobile/data/local_store.dart';
 import 'package:evently_mobile/main.dart' as app;
 import 'package:evently_mobile/presentation/app.dart';
+import 'package:evently_mobile/presentation/catalog_screens.dart';
 import 'package:evently_mobile/presentation/providers.dart';
 import 'package:evently_mobile/presentation/settings.dart';
+import 'package:evently_mobile/presentation/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -16,6 +18,18 @@ import 'package:provider/provider.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+
+Finder eventCard(int id) => find.byWidgetPredicate(
+  (widget) => widget is EventCard && widget.event.id == id,
+);
+
+Finder verticalScrollIn(Type screen) => find.descendant(
+  of: find.byType(screen),
+  matching: find.byWidgetPredicate(
+    (widget) =>
+        widget is Scrollable && widget.axisDirection == AxisDirection.down,
+  ),
+);
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -37,19 +51,43 @@ void main() {
     }
     expect(find.text('Выходи\nза привычное.'), findsOneWidget);
     await screenshot('01-catalog-demo');
-    if (find.byTooltip('Убрать из избранного').evaluate().isNotEmpty) {
-      await tester.tap(find.byTooltip('Убрать из избранного').first);
+    final designEvent = eventCard(1);
+    await tester.scrollUntilVisible(
+      designEvent,
+      200,
+      scrollable: verticalScrollIn(DiscoverScreen),
+    );
+    final favoriteButton = find.descendant(
+      of: designEvent,
+      matching: find.byType(FavoriteButton),
+    );
+    if (find
+        .descendant(
+          of: favoriteButton,
+          matching: find.byTooltip('Убрать из избранного'),
+        )
+        .evaluate()
+        .isNotEmpty) {
+      await tester.ensureVisible(favoriteButton);
+      await tester.tap(favoriteButton);
       await tester.pumpAndSettle();
     }
-    await tester.ensureVisible(find.byTooltip('В избранное').first);
-    await tester.tap(find.byTooltip('В избранное').first);
+    await tester.ensureVisible(favoriteButton);
+    await tester.tap(favoriteButton);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Избранное'));
     await tester.pumpAndSettle();
-    expect(find.text('Design & Coffee'), findsWidgets);
+    expect(designEvent, findsOneWidget);
     await screenshot('02-favorites-demo');
-    await tester.tap(find.text('Design & Coffee').first);
+    await tester.ensureVisible(designEvent);
+    await tester.tap(designEvent);
     await tester.pumpAndSettle();
+    expect(find.byType(EventScreen), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('О событии'),
+      200,
+      scrollable: verticalScrollIn(EventScreen),
+    );
     expect(find.text('О событии'), findsOneWidget);
     await screenshot('03-details-demo');
     expect(
@@ -60,7 +98,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Афиша'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Настройки'));
+    final settings = find.byTooltip('Настройки');
+    await tester.scrollUntilVisible(
+      settings,
+      -200,
+      scrollable: verticalScrollIn(DiscoverScreen),
+    );
+    await tester.tap(settings);
     await tester.pumpAndSettle();
     if (Platform.isAndroid) {
       final level = await const MethodChannel('kz.evently/device')
@@ -140,10 +184,20 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    final fixtureCard = eventCard(701);
     try {
       await openApp();
-      expect(find.text('Offline persistence check'), findsOneWidget);
-      await tester.tap(find.byTooltip('В избранное').first);
+      await tester.scrollUntilVisible(
+        fixtureCard,
+        200,
+        scrollable: verticalScrollIn(DiscoverScreen),
+      );
+      final favoriteButton = find.descendant(
+        of: fixtureCard,
+        matching: find.byTooltip('В избранное'),
+      );
+      await tester.ensureVisible(favoriteButton);
+      await tester.tap(favoriteButton);
       await tester.pumpAndSettle();
 
       // Dispose the full app, close SQLite and stop the real HTTP fixture.
@@ -163,14 +217,26 @@ void main() {
           DateTime.now().isBefore(deadline)) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text('Offline persistence check'), findsOneWidget);
       expect(find.text('Офлайн · сохранённые события'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        fixtureCard,
+        200,
+        scrollable: verticalScrollIn(DiscoverScreen),
+      );
+      expect(fixtureCard, findsOneWidget);
       await screenshot('06-offline-fixture');
       await tester.tap(find.text('Избранное'));
       await tester.pumpAndSettle();
-      expect(find.text('Offline persistence check'), findsOneWidget);
-      await tester.tap(find.text('Offline persistence check'));
+      expect(fixtureCard, findsOneWidget);
+      await tester.ensureVisible(fixtureCard);
+      await tester.tap(fixtureCard);
       await tester.pumpAndSettle();
+      expect(find.byType(EventScreen), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Свободно 8 из 10 мест'),
+        200,
+        scrollable: verticalScrollIn(EventScreen),
+      );
       expect(find.text('Свободно 8 из 10 мест'), findsOneWidget);
     } finally {
       await tester.pumpWidget(const SizedBox.shrink());

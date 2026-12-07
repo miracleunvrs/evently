@@ -17,9 +17,12 @@ const eslintConfig = defineConfig([
     ".wrangler/**",
     "backend/vendor/**",
     "backend/tmp/**",
-    "coursework/**/target/**",
-    "coursework/**/.local-ledger/**",
-    "coursework/**/.secrets/**",
+    "mobile/.toolchains/**",
+    "mobile/.dart_tool/**",
+    "mobile/build/**",
+    "mobile/ios/Pods/**",
+    // The Anchor coursework uses its own TypeScript projects and test runner.
+    "coursework/**",
   ]),
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],

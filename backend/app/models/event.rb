@@ -19,6 +19,10 @@ class Event < ApplicationRecord
   validates :price, numericality: { greater_than_or_equal_to: 0 }
   validates :status, inclusion: { in: STATUSES }
 
+  validates :latitude, numericality: { greater_than_or_equal_to: -90, less_than_or_equal_to: 90 }, allow_nil: true
+  validates :longitude, numericality: { greater_than_or_equal_to: -180, less_than_or_equal_to: 180 }, allow_nil: true
+  validate :coordinates_are_paired
+
   validate :valid_start_time, if: -> { new_record? || will_save_change_to_starts_at? }
   validate :capacity_covers_registrations, if: :will_save_change_to_capacity?
 
@@ -33,6 +37,10 @@ class Event < ApplicationRecord
   end
 
   private
+
+  def coordinates_are_paired
+    errors.add(:base, "latitude and longitude must be supplied together") if latitude.nil? != longitude.nil?
+  end
 
   def valid_start_time
     Time.iso8601(starts_at.to_s)

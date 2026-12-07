@@ -1,0 +1,28 @@
+
+running 7 tests
+test tests::deadline_boundary ... ok
+test tests::evently_event_is_valid ... ok
+test tests::exact_byte_limit ... ok
+test tests::title_is_required ... ok
+test tests::identifier_limit ... ok
+test tests::unicode_exceeds_byte_limit ... ok
+test tests::whitespace_is_invalid ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test tests::empty_and_excess ... ok
+test tests::initial_deposit ... ok
+test tests::insolvency_is_not_first_deposit ... ok
+test tests::rejects_dust ... ok
+test tests::last_sponsor_receives_rounding_remainder ... ok
+test tests::rounds_down ... ok
+test tests::profit_and_loss ... ok
+test tests::three_sponsors ... ok
+test tests::u64_limits ... ok
+test tests::zero_rejected ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Offline checks passed. This does not confirm a Solana build or deployment.

@@ -14,6 +14,8 @@ import subprocess
 import sys
 import zipfile
 
+from check_android_elf import inspect_archive
+
 
 def run(arguments, environment):
     result = subprocess.run(arguments, env=environment, capture_output=True, text=True)
@@ -31,6 +33,16 @@ def main():
     bundles, apks = sorted(source.rglob('*.aab')), sorted(source.rglob('*.apk'))
     if len(bundles) != 1 or len(apks) != 1:
         raise SystemExit('Expected exactly one unsigned demo AAB and APK.')
+
+    failures = []
+    for archive in (bundles[0], apks[0]):
+        try:
+            _, failed = inspect_archive(archive)
+        except (ValueError, zipfile.BadZipFile) as error:
+            raise SystemExit(f'Invalid release archive {archive.name}: {error}') from error
+        failures.extend(f'{archive.name}: {library}' for library in failed)
+    if failures:
+        raise SystemExit('64-bit ELF PT_LOAD alignment below 16 KiB:\n' + '\n'.join(failures))
 
     java = Path(os.environ.get('JAVA_HOME',
         '/Applications/Android Studio.app/Contents/jbr/Contents/Home'))

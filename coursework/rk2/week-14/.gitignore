@@ -1,0 +1,9 @@
+node_modules/
+target/
+app/dist/
+.secrets/
+.env*
+!*.example
+devnet-pool.json
+app/src/vault-config.json
+*.tsbuildinfo

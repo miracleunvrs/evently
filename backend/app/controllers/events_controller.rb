@@ -3,12 +3,23 @@ class EventsController < ApplicationController
   before_action :organizer!, only: %i[create managed]
 
   def index
-    relation = Event.includes(:category).where(status: "published").order(id: :desc).limit(100)
+    relation = Event.includes(:category).where(status: "published").order(id: :desc)
     q = params[:q].to_s.strip
     relation = relation.where("events.title ILIKE :q OR events.city ILIKE :q OR events.place ILIKE :q", q: "%#{Event.sanitize_sql_like(q)}%") if q.present?
     relation = relation.where("events.city ILIKE ?", "%#{Event.sanitize_sql_like(params[:city].to_s)}%") if params[:city].present?
     relation = relation.joins(:category).where(categories: { title: params[:category] }) if params[:category].present?
-    render json: relation.map { |event| event_json(event) }
+    unless params.key?(:page)
+      return render json: relation.limit(100).map { |event| event_json(event) }
+    end
+
+    page = Integer(params[:page].to_s, exception: false)
+    per_page = Integer(params.fetch(:per_page, "20").to_s, exception: false)
+    unless page && page.between?(1, 10_000) && per_page && per_page.between?(1, 100)
+      return render json: { detail: "invalid pagination" }, status: :bad_request
+    end
+    rows = relation.offset((page - 1) * per_page).limit(per_page + 1).to_a
+    render json: { items: rows.first(per_page).map { |event| event_json(event) },
+                   next_page: rows.length > per_page ? page + 1 : nil }
   end
 
   def managed
@@ -118,11 +129,11 @@ class EventsController < ApplicationController
   private
 
   def event_params
-    params.permit(:title, :description, :city, :place, :starts_at, :category_id, :capacity, :price, :cover_url, :status)
+    params.permit(:title, :description, :city, :place, :starts_at, :category_id, :capacity, :price, :cover_url, :status, :latitude, :longitude)
   end
 
   def event_json(event)
-    event.as_json(only: %i[id organizer_id title description city place starts_at capacity price status cover_url]).merge(category: event.category&.title, occupied: event.occupied)
+    event.as_json(only: %i[id organizer_id title description city place starts_at capacity price status cover_url latitude longitude]).merge(category: event.category&.title, occupied: event.occupied)
   end
 
   def ticket_json(ticket)

@@ -1,0 +1,10 @@
+import {readFileSync, existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const path='app/src/vault-config.json';
+assert(existsSync(path),'Run npm run setup-demo after your own deployment first');
+const cfg=JSON.parse(readFileSync(path,'utf8'));
+const idl=JSON.parse(readFileSync('app/src/idl/evently_treasury.json','utf8'));
+assert.equal(cfg.initialized,true); assert.equal(cfg.programId,idl.address);
+assert.notEqual(cfg.tokenMint,'11111111111111111111111111111111');
+assert(cfg.rpcUrl.includes('devnet'),'Expected a devnet RPC');
+console.log('Local configuration is consistent. This does not verify on-chain state.');

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_12_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -52,6 +52,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_12_000001) do
     t.text "cover_url", default: "", null: false
     t.datetime "created_at", null: false
     t.text "description", default: "", null: false
+    t.decimal "latitude", precision: 10, scale: 7
+    t.decimal "longitude", precision: 10, scale: 7
     t.bigint "organizer_id", null: false
     t.string "place", default: "", null: false
     t.integer "price", default: 0, null: false
@@ -61,6 +63,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_12_000001) do
     t.datetime "updated_at", null: false
     t.index ["category_id"], name: "index_events_on_category_id"
     t.index ["organizer_id"], name: "index_events_on_organizer_id"
+    t.check_constraint "latitude IS NULL AND longitude IS NULL OR latitude IS NOT NULL AND longitude IS NOT NULL AND latitude >= '-90'::integer::numeric AND latitude <= 90::numeric AND longitude >= '-180'::integer::numeric AND longitude <= 180::numeric", name: "events_valid_coordinates"
   end
 
   create_table "favorites", force: :cascade do |t|
